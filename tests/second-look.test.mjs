@@ -180,6 +180,7 @@ test('works without git, in a folder below the root, and says what it does not k
 test('files that several skills carry are the same in all of them', () => {
   const seen = new Map()
   for (const skill of readdirSync(join(home, 'skills'))) { const dir = join(home, 'skills', skill, 'scripts'); if (existsSync(dir)) for (const name of ['shared.mjs', 'code.mjs', 'copy.mjs', 'look.mjs']) if (existsSync(join(dir, name))) { const print = createHash('sha256').update(readFileSync(join(dir, name))).digest('hex'); assert.equal(seen.get(name) ?? print, print, `${skill}/${name} differs`); seen.set(name, print) } }
+  assert.equal(seen.size, 4, 'not all of them were found')
 })
 
 test('it says how it can be called again', (t) => {

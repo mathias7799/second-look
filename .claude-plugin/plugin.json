@@ -1,0 +1,22 @@
+{
+  "name": "second-look",
+  "displayName": "Second Look",
+  "version": "1.0.0",
+  "description": "A second look at code before other people see it. One command finds copies that no longer agree, tests that cannot fail, code nobody needs, packages you could do without and an interface that drifted, puts the likeliest first, and learns what your project keeps on purpose.",
+  "author": {
+    "name": "mathias7799",
+    "url": "https://github.com/mathias7799"
+  },
+  "keywords": [
+    "code-quality",
+    "refactoring",
+    "testing",
+    "design-system",
+    "dead-code",
+    "review",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mathias7799/second-look",
+  "repository": "https://github.com/mathias7799/second-look",
+  "license": "MIT"
+}

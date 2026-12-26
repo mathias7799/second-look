@@ -1,0 +1,21 @@
+{
+  "name": "second-look",
+  "version": "1.0.0",
+  "description": "A second look at code before other people see it",
+  "type": "module",
+  "bin": {
+    "second-look": "second-look.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/second-look.test.mjs",
+    "pictures": "node tools/pictures.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mathias7799/second-look.git"
+  }
+}

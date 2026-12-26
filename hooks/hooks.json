@@ -1,0 +1,8 @@
+{
+  "description": "Off until a project turns it on with `second-look start --remind`: shows an agent that is about to stop what it left behind in the lines it just wrote.",
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/lib/remind.mjs\"", "timeout": 60 }] }
+    ]
+  }
+}

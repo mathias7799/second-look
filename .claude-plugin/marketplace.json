@@ -1,0 +1,14 @@
+{
+  "name": "second-look",
+  "owner": {
+    "name": "mathias7799"
+  },
+  "description": "A second look at code before other people see it.",
+  "plugins": [
+    {
+      "name": "second-look",
+      "source": "./",
+      "description": "Finds copies that no longer agree, tests that cannot fail, code nobody needs and an interface that drifted, puts the likeliest first, and learns what your project keeps on purpose."
+    }
+  ]
+}

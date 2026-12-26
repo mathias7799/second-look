@@ -1,0 +1,1 @@
+{ "name": "corner-shop", "private": true, "type": "module", "dependencies": { "left-over": "1.0.0" } }

@@ -1,0 +1,12 @@
+@theme {
+  --color-panel: #fdf6ec;
+  --color-danger: #b3261e;
+}
+.basket { padding: 1rem; }
+.basket[data-mood='sale'] {
+  outline: 2px solid;
+}
+.confetti {
+  animation: fall 2s;
+}
+@keyframes fall { to { translate: 0 100vh; } }

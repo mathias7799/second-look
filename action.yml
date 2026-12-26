@@ -1,0 +1,18 @@
+name: Second Look
+description: Reads what a pull request wrote and marks the places worth opening. Sends nothing anywhere.
+branding: { icon: eye, color: orange }
+inputs:
+  base:
+    description: The branch to compare with. The target of the pull request when left out.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        node -e "process.exit(Number(process.versions.node.split('.')[0]) < 20 ? 1 : 0)" || { echo "Second Look needs Node 20 or later: add actions/setup-node before it."; exit 2; }
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+      run: node "$GITHUB_ACTION_PATH/second-look.mjs" ci ${BASE:+"$BASE"}

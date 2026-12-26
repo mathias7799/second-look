@@ -1,6 +1,6 @@
 {
   "name": "second-look",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A second look at code before other people see it",
   "type": "module",
   "bin": {

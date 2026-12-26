@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.1
+
+- Run through `npx`, it says how to call it again that way.
+
 ## 1.0.0
 
 - One command, `second-look`, over six skills: the whole project, or only what a branch wrote.

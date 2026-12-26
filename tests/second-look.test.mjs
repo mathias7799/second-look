@@ -12,7 +12,7 @@ const home = dirname(dirname(fileURLToPath(import.meta.url)))
 
 function shop(t) {
   const work = mkdtempSync(join(tmpdir(), 'second look ')), dir = join(work, 'corner-shop'), env = { ...process.env, SECOND_LOOK_HOME: join(work, 'home'), NO_COLOR: '1' }
-  delete env.GITHUB_ACTIONS; delete env.GITHUB_STEP_SUMMARY; delete env.GITHUB_BASE_REF
+  delete env.npm_command; delete env.GITHUB_ACTIONS; delete env.GITHUB_STEP_SUMMARY; delete env.GITHUB_BASE_REF
   t.after(() => rmSync(work, { recursive: true, force: true }))
   cpSync(join(home, 'tests', 'shop'), dir, { recursive: true })
   const run = (command, words, more = {}) => spawnSync(command, words, { cwd: dir, encoding: 'utf8', env: { ...env, ...more.env }, input: more.input })
@@ -180,6 +180,12 @@ test('works without git, in a folder below the root, and says what it does not k
 test('files that several skills carry are the same in all of them', () => {
   const seen = new Map()
   for (const skill of readdirSync(join(home, 'skills'))) { const dir = join(home, 'skills', skill, 'scripts'); if (existsSync(dir)) for (const name of ['shared.mjs', 'code.mjs', 'copy.mjs', 'look.mjs']) if (existsSync(join(dir, name))) { const print = createHash('sha256').update(readFileSync(join(dir, name))).digest('hex'); assert.equal(seen.get(name) ?? print, print, `${skill}/${name} differs`); seen.set(name, print) } }
+})
+
+test('it says how it can be called again', (t) => {
+  const { look, run } = shop(t)
+  assert.match(look().stdout, /second-look is short for: node "/u)
+  assert.match(run(process.execPath, [join(home, 'second-look.mjs')], { env: { npm_command: 'exec' } }).stdout, /short for: npx github:/u)
 })
 
 test('the version is the same everywhere', () => {
